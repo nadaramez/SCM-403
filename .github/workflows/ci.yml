@@ -1,0 +1,33 @@
+
+name: SCM-403 CI/CD
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Build ServiceA
+        run: dotnet build ServiceA/ServiceA.csproj
+
+      - name: Build ServiceB
+        run: dotnet build ServiceB/ServiceB.csproj
+
+      - name: Build ServiceA Docker Image
+        run: docker build -t scm-403-servicea ./ServiceA
+
+      - name: Build ServiceB Docker Image
+        run: docker build -t scm-403-serviceb ./ServiceB
