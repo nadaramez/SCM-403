@@ -17,13 +17,13 @@ pipeline {
 
         stage('Build Docker ServiceA') {
             steps {
-                bat 'docker build -t scm-403-servicea ./ServiceA'
+                bat '"C:/Users/Nada/AppData/Local/Programs/DockerDesktop/resources/bin/docker.exe" build -t scm-403-servicea ./ServiceA'
             }
         }
 
         stage('Build Docker ServiceB') {
             steps {
-                bat 'docker build -t scm-403-serviceb ./ServiceB'
+                bat '"C:/Users/Nada/AppData/Local/Programs/DockerDesktop/resources/bin/docker.exe" build -t scm-403-serviceb ./ServiceB'
             }
         }
     }
