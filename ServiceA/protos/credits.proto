@@ -1,0 +1,33 @@
+
+syntax = "proto3";
+
+option csharp_namespace = "Credits";
+
+package credits;
+
+service CreditManager {
+  rpc GetCapacity (CapacityRequest) returns (CapacityReply);
+  rpc ReserveCredits (ReservationRequest) returns (OperationReply);
+  rpc ReleaseCredits (ReservationRequest) returns (OperationReply);
+}
+
+message CapacityRequest {
+  string resource_id = 1;
+}
+
+message CapacityReply {
+  string resource_id = 1;
+  int32 capacity = 2;
+}
+
+message ReservationRequest {
+  string resource_id = 1;
+  string transaction_id = 2;
+  int32 credits = 3;
+}
+
+message OperationReply {
+  bool success = 1;
+  string message = 2;
+  int32 remaining_capacity = 3;
+}
