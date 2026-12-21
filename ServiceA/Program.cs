@@ -74,16 +74,9 @@ builder.Services.AddServiceModelServices()
     builder.Services.AddTransient<AvailabilitySoapService>();
 builder.Services.AddSingleton(sp =>
 {
-    var handler = new HttpClientHandler
-    {
-        ServerCertificateCustomValidationCallback =
-            HttpClientHandler.DangerousAcceptAnyServerCertificateValidator
-    };
-
     var channel = GrpcChannel.ForAddress(
-        "https://localhost:7129",
-        new GrpcChannelOptions { HttpHandler = handler }
-    );
+    "http://serviceb:8080"
+);
 
     return new CreditManager.CreditManagerClient(channel);
 });

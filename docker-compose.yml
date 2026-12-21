@@ -1,0 +1,19 @@
+
+services:
+  serviceb:
+    build:
+      context: ./ServiceB
+      dockerfile: Dockerfile
+    container_name: serviceb
+    ports:
+      - "8081:8080"
+
+  servicea:
+    build:
+      context: ./ServiceA
+      dockerfile: Dockerfile
+    container_name: servicea
+    ports:
+      - "5045:8080"
+    depends_on:
+      - serviceb
