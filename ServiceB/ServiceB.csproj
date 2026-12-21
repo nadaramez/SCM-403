@@ -1,3 +1,4 @@
+
 <Project Sdk="Microsoft.NET.Sdk.Web">
 
   <PropertyGroup>
@@ -15,7 +16,9 @@
     </PackageReference>
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.16" />
   </ItemGroup>
-<ItemGroup>
-  <Protobuf Include="Protos/credits.proto" GrpcServices="Server" />
-</ItemGroup>
+
+  <ItemGroup>
+    <Protobuf Include="protos/credits.proto" GrpcServices="Server" />
+  </ItemGroup>
+
 </Project>

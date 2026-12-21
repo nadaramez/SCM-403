@@ -15,5 +15,7 @@ services:
     container_name: servicea
     ports:
       - "5045:8080"
+    environment:
+      - Jwt__Key=SCM403-Development-Secret-Key-2026-Change-Later!
     depends_on:
       - serviceb
